@@ -1,0 +1,16 @@
+{
+  "products": [
+    {"id":1,"sku":"A","name":"Товар А","external_ids":{"ozon":"OZ-A","wb":"101"}},
+    {"id":2,"sku":"B","name":"Товар Б","external_ids":{"ozon":"OZ-B","wb":"102"}}
+  ],
+  "purchases": [
+    {"product_id":1,"date":"2026-12-01","qty":1,"unit_cost":800},
+    {"product_id":1,"date":"2026-12-03","qty":3,"unit_cost":1000},
+    {"product_id":2,"date":"2026-12-04","qty":5,"unit_cost":600}
+  ],
+  "sales": [
+    {"product_id":1,"date":"2026-12-05","qty":2,"marketplace_code":"ozon","unit_price":1500,"commission":300,"logistics":100,"ads":150},
+    {"product_id":1,"date":"2026-12-06","qty":1,"marketplace_code":"wb","unit_price":1500,"commission":150,"logistics":50,"ads":100},
+    {"product_id":2,"date":"2026-12-07","qty":2,"marketplace_code":"ozon","unit_price":1200,"commission":240,"logistics":120,"ads":80}
+  ]
+}
