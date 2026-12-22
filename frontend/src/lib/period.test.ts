@@ -32,7 +32,10 @@ describe('period URL encoding', () => {
     expect(periodFromParams(new URLSearchParams('from=2026-12-01&to=bad'))).toEqual({ from: '2026-12-01' });
   });
   it('swaps reversed bounds', () => {
-    expect(normalizePeriod({ from: '2026-12-31', to: '2026-12-01' })).toEqual({ from: '2026-12-01', to: '2026-12-31' });
+    expect(normalizePeriod({ from: '2026-12-31', to: '2026-12-01' })).toEqual({
+      from: '2026-12-01',
+      to: '2026-12-31',
+    });
   });
   it('drops empty bounds', () => expect(normalizePeriod({ from: '', to: undefined })).toEqual({}));
   it('writes and clears params while keeping others', () => {

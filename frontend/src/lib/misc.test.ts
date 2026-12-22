@@ -16,14 +16,26 @@ describe('messages', () => {
     expect(userMessage(ErrorCode.LOT_ALREADY_ALLOCATED)).toBe(ERROR_MESSAGE.LOT_ALREADY_ALLOCATED);
   });
   it('reads contract and FastAPI-style field details', () => {
-    const details = [{ field: 'qty', message: 'Слишком много' }, { loc: ['body', 'date'], msg: 'Неверная дата' }, 'junk'];
-    expect(fieldErrors(ErrorCode.VALIDATION_ERROR, details, 'x')).toEqual({ qty: 'Слишком много', date: 'Неверная дата' });
+    const details = [
+      { field: 'qty', message: 'Слишком много' },
+      { loc: ['body', 'date'], msg: 'Неверная дата' },
+      'junk',
+    ];
+    expect(fieldErrors(ErrorCode.VALIDATION_ERROR, details, 'x')).toEqual({
+      qty: 'Слишком много',
+      date: 'Неверная дата',
+    });
   });
   it('attaches stock shortage to the quantity field', () => {
     expect(fieldErrors(ErrorCode.INSUFFICIENT_STOCK, [], 'Не хватает')).toEqual({ qty: 'Не хватает' });
   });
   it('keeps the first message per field and skips incomplete entries', () => {
-    const details = [{ field: 'qty', message: 'A' }, { field: 'qty', message: 'B' }, { field: 'x' }, { loc: [1] }];
+    const details = [
+      { field: 'qty', message: 'A' },
+      { field: 'qty', message: 'B' },
+      { field: 'x' },
+      { loc: [1] },
+    ];
     expect(fieldErrors(ErrorCode.CONFLICT, details, 'x')).toEqual({ qty: 'A' });
   });
 });
@@ -80,6 +92,8 @@ describe('pivotMatrix', () => {
     expect(m.cell('1', 'wb')?.marketplace_code).toBe('wb');
   });
   it('falls back to the id when the product name is missing', () => {
-    expect(pivotMatrix([{ product_id: 7, marketplace_code: 'wb' }]).products).toEqual([{ id: '7', name: '7' }]);
+    expect(pivotMatrix([{ product_id: 7, marketplace_code: 'wb' }]).products).toEqual([
+      { id: '7', name: '7' },
+    ]);
   });
 });
