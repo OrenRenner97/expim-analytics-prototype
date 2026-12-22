@@ -11,7 +11,7 @@
 Нужен только **Docker** (Compose v2).
 
 ```bash
-git clone <repo-url> expim && cd expim
+git clone https://github.com/OrenRenner97/expim-analytics-prototype.git expim && cd expim
 cp .env.example .env      # необязательно: значения по умолчанию рабочие
 make up                   # = docker compose up --build -d
 ```
