@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend — lint, types, migrations, tests (PostgreSQL)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: expim
+          POSTGRES_USER: expim
+          POSTGRES_PASSWORD: expim
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U expim" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      EXPIM_DATABASE_URL: postgresql+psycopg://expim:expim@localhost:5432/expim
+      EXPIM_TEST_DATABASE_URL: postgresql+psycopg://expim:expim@localhost:5432/expim_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Ruff
+        run: uv run ruff check app tests
+      - name: Black
+        run: uv run black --check app tests
+      - name: Mypy (strict)
+        run: uv run mypy app
+      - name: Migrations — upgrade, models in sync, downgrade, upgrade
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+      - name: Tests (golden P&L, FIFO, API, layers, concurrency, sync)
+        run: uv run pytest -q
+
+  frontend:
+    name: Frontend — types, lint, format, tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build api web

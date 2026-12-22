@@ -1,0 +1,59 @@
+name: expim
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-expim}
+      POSTGRES_USER: ${POSTGRES_USER:-expim}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-expim}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    image: expim-api:local
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      EXPIM_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-expim}:${POSTGRES_PASSWORD:-expim}@db:5432/${POSTGRES_DB:-expim}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    image: expim-web:local
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+
+  c4:
+    image: structurizr/structurizr:latest
+    command: ["local"]
+    # Runs as the host user so it can write layout/cache files into the bind-mounted docs/c4.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    # C4 architecture model (Structurizr DSL) + ADRs + docs: http://localhost:8081
+    volumes:
+      - ./docs/c4:/usr/local/structurizr
+    ports:
+      - "${C4_PORT:-8081}:8080"
+    restart: unless-stopped
+
+volumes:
+  pg-data:
