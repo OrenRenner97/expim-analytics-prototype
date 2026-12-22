@@ -22,7 +22,7 @@ make up                   # = docker compose up --build -d
 |---|---|
 | **Дашборд собственника** | http://localhost:8080 |
 | **API + OpenAPI (Swagger)** | http://localhost:8000/docs |
-| **C4-архитектура** (Structurizr: диаграммы, ADR, документация) | http://localhost:8081 |
+| **C4-архитектура** (Structurizr: диаграммы, ADR, документация) | http://localhost:8081 — стартует ~1 мин после `make up` |
 | PostgreSQL | `localhost:5432`, БД/логин/пароль `expim` |
 
 При первом старте API применяет миграции и загружает в пустую БД данные из задания. Вернуть их в любой момент можно кнопкой «Сбросить демо-данные» в интерфейсе или запросом `POST /api/v1/demo/reset`.
