@@ -1,0 +1,60 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  z-index: var(--z-overlay);
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-overlay) + 1);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-pop);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+.title {
+  flex: 1;
+  font-size: var(--font-lg);
+}
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-4) var(--space-8);
+}
+
+.dialog {
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  width: min(560px, calc(100vw - var(--space-4)));
+  max-height: calc(100vh - var(--space-8));
+  box-shadow: var(--shadow-pop);
+}
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+.dialogBody {
+  padding: var(--space-5);
+}
+.dialogTitle {
+  font-size: var(--font-lg);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .drawer {
+    left: auto;
+    width: min(760px, 92vw);
+  }
+}

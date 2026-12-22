@@ -1,0 +1,111 @@
+.shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-3) var(--space-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.header,
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.title span {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+.nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-1);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-1);
+}
+.nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-3);
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-muted);
+  border-radius: var(--radius-sm);
+}
+.nav a:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+.nav a[aria-current='page'] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.actions,
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.actions button {
+  flex: 1;
+  font-size: var(--font-sm);
+}
+.confirm {
+  margin-top: var(--space-5);
+  justify-content: flex-end;
+}
+.main {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .shell {
+    padding: var(--space-6);
+    gap: var(--space-5);
+  }
+  .title {
+    font-size: var(--font-xl);
+  }
+  .title span {
+    font-size: var(--font-2xl);
+  }
+  .nav {
+    display: flex;
+  }
+  .nav a {
+    flex: 1;
+  }
+  .actions button {
+    flex: 0 1 auto;
+  }
+}
+@media (min-width: 1024px) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav a {
+    padding-inline: var(--space-4);
+  }
+}
+@media (min-width: 1360px) {
+  .tools {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .actions {
+    justify-content: flex-end;
+  }
+}

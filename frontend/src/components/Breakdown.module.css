@@ -1,0 +1,38 @@
+.formula {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  line-height: 1.8;
+}
+.headline {
+  font-size: var(--font-lg);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--color-muted);
+  margin-bottom: var(--space-3);
+}
+.meta b {
+  color: var(--color-text);
+}
+.section {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--font-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-muted);
+}
+.hint {
+  color: var(--color-muted);
+  margin-bottom: var(--space-2);
+}
+.actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
